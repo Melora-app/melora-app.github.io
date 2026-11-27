@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Melora — Support</title>
+<meta name="description" content="Melora support: help, frequently asked questions and contact.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<script>document.documentElement.classList.add('js');
+try{var t=localStorage.getItem('melora-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<style>
+  :root{
+    --bg:#f7f4fb; --fg:#1d1a24; --muted:#696377; --card:rgba(255,255,255,.72); --line:rgba(120,100,160,.18);
+    --accent:#8a5ad8; --a1:#eba1f0; --a2:#a8b5fc; --a3:#c9a7f5; --a4:#f5b8e0; --blur:18px; --scroll:0;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#100d16; --fg:#efebf5; --muted:#a59eb3; --card:rgba(30,26,40,.68); --line:rgba(190,170,255,.14); --accent:#b597ff; color-scheme:dark}
+  }
+  :root[data-theme="dark"]{ --bg:#100d16; --fg:#efebf5; --muted:#a59eb3; --card:rgba(30,26,40,.68); --line:rgba(190,170,255,.14); --accent:#b597ff; color-scheme:dark}
+  :root[data-theme="light"]{color-scheme:light}
+  body{transition:background-color .4s ease,color .4s ease}
+
+  /* Theme button */
+  .actions{display:flex;align-items:center;gap:8px}
+  .theme-btn{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);
+             background:rgba(127,127,127,.10);color:var(--fg);cursor:pointer;padding:0;transition:transform .2s}
+  .theme-btn:active{transform:scale(.92)}
+  .theme-btn svg{width:20px;height:20px;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+  .theme-btn .moon{position:absolute}
+  .theme-btn{position:relative}
+  .theme-btn .sun{opacity:1;transform:rotate(0) scale(1)}
+  .theme-btn .moon{opacity:0;transform:rotate(-90deg) scale(.4)}
+  [data-mode="dark"] .theme-btn .sun{opacity:0;transform:rotate(90deg) scale(.4)}
+  [data-mode="dark"] .theme-btn .moon{opacity:1;transform:rotate(0) scale(1)}
+  .switch .short{display:none}
+  @media (max-width:440px){ .switch .long{display:none} .switch .short{display:inline} .switch button{padding:9px 14px} }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+       -webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+  a{color:var(--accent)}
+
+  /* ---------- Floating shapes ---------- */
+  .shapes{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .shape{position:absolute;opacity:.42;filter:blur(24px);will-change:transform}
+  .s5,.s6{filter:blur(1px)}
+  .shape i{display:block;width:100%;height:100%;animation:float var(--d,22s) ease-in-out infinite alternate}
+  .s1{width:340px;height:340px;top:-90px;left:-80px;transform:translateY(calc(var(--scroll)*-0.25px))}
+  .s1 i{border-radius:42% 58% 63% 37%/45% 40% 60% 55%;background:linear-gradient(135deg,var(--a1),var(--a2));--d:24s}
+  .s2{width:240px;height:240px;top:18%;right:-70px;transform:translateY(calc(var(--scroll)*-0.45px)) rotate(calc(var(--scroll)*0.05deg))}
+  .s2 i{border-radius:32px;background:linear-gradient(160deg,var(--a3),var(--a2));--d:19s;animation-name:floatSpin}
+  .s3{width:180px;height:180px;top:55%;left:-50px;transform:translateY(calc(var(--scroll)*-0.35px))}
+  .s3 i{border-radius:50%;background:linear-gradient(200deg,var(--a4),var(--a1));--d:17s}
+  .s4{width:300px;height:300px;bottom:-110px;right:8%;transform:translateY(calc(var(--scroll)*-0.15px))}
+  .s4 i{border-radius:60% 40% 30% 70%/60% 30% 70% 40%;background:linear-gradient(120deg,var(--a2),var(--a3));--d:26s;animation-name:morph}
+  .s5{width:90px;height:90px;top:38%;left:42%;transform:translateY(calc(var(--scroll)*-0.6px)) rotate(calc(var(--scroll)*0.12deg))}
+  .s5 i{background:linear-gradient(135deg,var(--a4),var(--a3));clip-path:polygon(50% 0,100% 100%,0 100%);--d:15s;animation-name:floatSpin;opacity:.7}
+  .s6{width:60px;height:60px;top:80%;left:70%;transform:translateY(calc(var(--scroll)*-0.5px))}
+  .s6 i{border-radius:50%;border:10px solid var(--a1);--d:13s;opacity:.7}
+  @keyframes float{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.06)}100%{transform:translate(-25px,35px) scale(.96)}}
+  @keyframes floatSpin{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(-35px,45px) rotate(160deg)}}
+  @keyframes morph{0%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%;transform:translate(0,0)}
+                   100%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%;transform:translate(-40px,-30px) rotate(40deg)}}
+  .veil{position:fixed;inset:0;z-index:0;pointer-events:none;backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px)}
+
+  /* ---------- Layout ---------- */
+  main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 20px 90px}
+  .top{position:sticky;top:10px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;
+       padding:8px 8px 8px 12px;margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;
+       backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 8px 24px rgba(40,20,80,.10)}
+  .top .switch{box-shadow:none;background:rgba(127,127,127,.10)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.3px}
+  .logo{width:34px;height:34px;display:block;border-radius:9px;box-shadow:0 6px 18px rgba(190,150,250,.45);animation:pulse 4s ease-in-out infinite}
+  .logo svg{width:100%;height:100%;display:block}
+  @keyframes pulse{50%{transform:scale(1.07) rotate(6deg)}}
+
+  /* Language switch */
+  .switch{position:relative;display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;
+          backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));box-shadow:0 4px 16px rgba(0,0,0,.08)}
+  .switch button{position:relative;z-index:1;border:0;background:none;color:var(--muted);font:600 15px/1 inherit;font-family:inherit;
+                 padding:9px 16px;border-radius:999px;cursor:pointer;transition:color .3s}
+  .switch button[aria-pressed="true"]{color:#fff}
+  .switch .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;
+                background:linear-gradient(135deg,#8f78e6,#c46fd8);transition:transform .45s cubic-bezier(.6,-0.25,.3,1.3)}
+  html[lang="es"] .switch .pill{transform:translateX(100%)}
+
+  .hero h1{font-size:clamp(32px,7vw,48px);line-height:1.08;margin:18px 0 8px;letter-spacing:-1.2px;
+           background:linear-gradient(100deg,var(--fg) 30%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .date{color:var(--muted);margin:0 0 26px;font-size:15px}
+
+  .summary,.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 24px;margin:0 0 16px;
+                 backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));box-shadow:0 10px 30px rgba(40,20,80,.06)}
+  .summary{border-left:5px solid var(--accent);font-size:18px}
+  .summary p{margin:0}
+  .card h2{font-size:20px;margin:0 0 6px;letter-spacing:-.2px}
+  .card p:last-child,.card ul:last-child{margin-bottom:0}
+  ul{padding-left:22px} li{margin:6px 0}
+
+  /* Language panels */
+  .js .lang-panel{display:none}
+  .js .lang-panel.active{display:block;animation:fadeIn .5s ease both}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .no-js-note{display:none}
+
+  /* Scroll reveal */
+  .js .reveal{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
+
+  footer{text-align:center;color:var(--muted);font-size:14px;margin-top:40px}
+
+  /* Accessibility: no motion if the user asks for it */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .shape{transform:none!important}
+    .js .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="shapes" aria-hidden="true">
+  <div class="shape s1"><i></i></div><div class="shape s2"><i></i></div><div class="shape s3"><i></i></div>
+  <div class="shape s4"><i></i></div><div class="shape s5"><i></i></div><div class="shape s6"><i></i></div>
+</div>
+
+<main>
+  <div class="top">
+    <div class="brand"><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 288"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#EBA1F0"/><stop offset="1" stop-color="#A8B5FC"/></linearGradient></defs><rect width="288" height="288" rx="66" fill="url(#g)"/><g fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><circle cx="93" cy="196" r="34"/><path d="M127 196 L152 50 L218 100"/></g></svg></span>Melora</div>
+    <div class="actions">
+    <button type="button" class="theme-btn" aria-label="Light / dark mode">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12h2.5M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+    </button>
+    <div class="switch" role="group" aria-label="Language / Idioma">
+      <span class="pill" aria-hidden="true"></span>
+      <button type="button" data-lang="en" aria-pressed="true" aria-label="English"><span class="long">English</span><span class="short">EN</span></button>
+      <button type="button" data-lang="es" aria-pressed="false" aria-label="Español"><span class="long">Español</span><span class="short">ES</span></button>
+    </div>
+    </div>
+  </div>
+
+  <section class="lang-panel active" id="en" lang="en">
+    <div class="hero"><h1>Support</h1><p class="date">Melora for iPhone and iPad</p></div>
+<div class="summary reveal"><p><strong>Need help?</strong> Write to us at <a href="mailto:darvksone@gmail.com">darvksone@gmail.com</a> and we will answer as soon as we can. Below are answers to the most common questions.</p></div>
+<div class="card reveal"><h2>What is Melora?</h2>
+<p>Melora is a music player for iPhone and iPad. It plays the music on your own Subsonic or Navidrome server, and the music saved on your device, with lyrics, an equalizer, AutoMix and an AI DJ.</p></div>
+<div class="card reveal"><h2>What do I need to use it?</h2>
+<p>A music server compatible with Subsonic (for example Navidrome) that you own or have access to. You can also skip the server and play only the music saved on your iPhone or iPad.</p></div>
+<div class="card reveal"><h2>How do I connect my server?</h2>
+<ul><li>On the login screen, enter your server address (for example <em>https://music.example.com</em>), your username and your password.</li><li>If your server is on your home network, allow Melora to use the local network when iOS asks.</li><li>You can add more servers later in <strong>Settings → Profiles</strong>.</li></ul></div>
+<div class="card reveal"><h2>Premium and the free trial</h2>
+<ul><li>Premium is available as a monthly subscription with a free trial, or as a one-time lifetime purchase.</li><li>The free trial is offered by Apple once per Apple ID. If you do not cancel at least 24 hours before it ends, the subscription renews automatically.</li><li><strong>To cancel:</strong> open the iPhone <strong>Settings → your name → Subscriptions → Melora</strong>, or tap <strong>Manage subscription</strong> inside Melora.</li><li><strong>New phone or reinstalled the app?</strong> Tap <strong>Restore purchases</strong> in Melora's Settings.</li><li>Refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li></ul></div>
+<div class="card reveal"><h2>Lyrics don't appear</h2>
+<p>Melora first looks for lyrics on your server and then on LRCLIB, a free public lyrics service. Some songs simply have no lyrics available. Make sure the song's title and artist are correct on your server.</p></div>
+<div class="card reveal"><h2>The AI DJ</h2>
+<p>The DJ works with the voices built into your iPhone. If you want the Google Gemini voice and comments, add your own Gemini key in <strong>Settings → DJ</strong>. Your key stays on your device.</p></div>
+<div class="card reveal"><h2>Privacy</h2>
+<p>Melora does not collect your personal data. Read the full <a href="https://melora-app.github.io/privacy/">Privacy Policy</a>.</p></div>
+<div class="card reveal"><h2>Contact</h2>
+<p>Email: <a href="mailto:darvksone@gmail.com">darvksone@gmail.com</a><br>Please include your device model, your iOS version and a short description of the problem.</p></div>
+
+
+
+  </section>
+
+  <section class="lang-panel" id="es" lang="es">
+    <div class="hero"><h1>Soporte</h1><p class="date">Melora para iPhone y iPad</p></div>
+<div class="summary reveal"><p><strong>¿Necesitas ayuda?</strong> Escríbenos a <a href="mailto:darvksone@gmail.com">darvksone@gmail.com</a> y te responderemos lo antes posible. Abajo están las respuestas a las preguntas más comunes.</p></div>
+<div class="card reveal"><h2>¿Qué es Melora?</h2>
+<p>Melora es un reproductor de música para iPhone y iPad. Reproduce la música de tu propio servidor Subsonic o Navidrome y la música guardada en tu dispositivo, con letras, ecualizador, AutoMix y un DJ con IA.</p></div>
+<div class="card reveal"><h2>¿Qué necesito para usarla?</h2>
+<p>Un servidor de música compatible con Subsonic (por ejemplo Navidrome) que sea tuyo o al que tengas acceso. También puedes no usar servidor y escuchar solo la música guardada en tu iPhone o iPad.</p></div>
+<div class="card reveal"><h2>¿Cómo conecto mi servidor?</h2>
+<ul><li>En la pantalla de inicio de sesión, escribe la dirección de tu servidor (por ejemplo <em>https://music.example.com</em>), tu usuario y tu contraseña.</li><li>Si tu servidor está en la red de tu casa, permite que Melora use la red local cuando iOS lo pregunte.</li><li>Puedes agregar más servidores después en <strong>Ajustes → Perfiles</strong>.</li></ul></div>
+<div class="card reveal"><h2>Premium y la prueba gratis</h2>
+<ul><li>Premium está disponible como suscripción mensual con prueba gratis, o como compra única de por vida.</li><li>La prueba gratis la da Apple una sola vez por Apple ID. Si no cancelas al menos 24 horas antes de que termine, la suscripción se renueva automáticamente.</li><li><strong>Para cancelar:</strong> abre <strong>Ajustes del iPhone → tu nombre → Suscripciones → Melora</strong>, o toca <strong>Administrar suscripción</strong> dentro de Melora.</li><li><strong>¿Teléfono nuevo o reinstalaste la app?</strong> Toca <strong>Restaurar compras</strong> en los Ajustes de Melora.</li><li>Los reembolsos los maneja Apple en <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li></ul></div>
+<div class="card reveal"><h2>No aparecen las letras</h2>
+<p>Melora busca las letras primero en tu servidor y después en LRCLIB, un servicio público y gratuito. Algunas canciones no tienen letra disponible. Revisa que el título y el artista de la canción estén bien escritos en tu servidor.</p></div>
+<div class="card reveal"><h2>El DJ con IA</h2>
+<p>El DJ funciona con las voces que ya trae tu iPhone. Si quieres la voz y los comentarios de Google Gemini, pon tu propia clave de Gemini en <strong>Ajustes → DJ</strong>. Tu clave se queda en tu dispositivo.</p></div>
+<div class="card reveal"><h2>Privacidad</h2>
+<p>Melora no recoge tus datos personales. Lee la <a href="https://melora-app.github.io/privacy/">Política de privacidad</a> completa.</p></div>
+<div class="card reveal"><h2>Contacto</h2>
+<p>Correo: <a href="mailto:darvksone@gmail.com">darvksone@gmail.com</a><br>Incluye el modelo de tu dispositivo, tu versión de iOS y una breve descripción del problema.</p></div>
+
+
+
+  </section>
+
+  <footer><a href="https://melora-app.github.io/privacy/">Privacy Policy · Política de privacidad</a><br>© 2026 Melora</footer>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, panels=document.querySelectorAll('.lang-panel'), btns=document.querySelectorAll('.switch button');
+  var titles={en:'Melora — Support',es:'Melora — Soporte'};
+  function setLang(l,push){
+    if(!titles[l]) l='en';
+    root.lang=l; document.title=titles[l];
+    panels.forEach(function(p){p.classList.toggle('active',p.id===l)});
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});
+    try{localStorage.setItem('melora-lang',l)}catch(e){}
+    if(push) history.replaceState(null,'','#'+l);
+    observe(); window.scrollTo(0,0); if(window.__syncTheme) window.__syncTheme();
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true)})});
+
+  var io='IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'}) : null;
+  function observe(){
+    document.querySelectorAll('.lang-panel.active .reveal').forEach(function(el,i){
+      if(!io){el.classList.add('in');return}
+      el.classList.remove('in'); el.style.transitionDelay=Math.min(i,4)*70+'ms'; io.observe(el);
+    });
+  }
+
+
+  // Light / dark theme
+  var mq=window.matchMedia('(prefers-color-scheme: dark)'), tbtn=document.querySelector('.theme-btn');
+  var tLabels={en:['Switch to dark mode','Switch to light mode'],es:['Cambiar a modo oscuro','Cambiar a modo claro']};
+  function mode(){return root.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+  function syncTheme(){var m=mode();root.setAttribute('data-mode',m);
+    var L=tLabels[root.lang]||tLabels.en; tbtn.setAttribute('aria-label',m==='dark'?L[1]:L[0]); tbtn.title=tbtn.getAttribute('aria-label');}
+  tbtn.addEventListener('click',function(){var next=mode()==='dark'?'light':'dark';root.setAttribute('data-theme',next);
+    try{localStorage.setItem('melora-theme',next)}catch(e){} syncTheme();});
+  if(mq.addEventListener) mq.addEventListener('change',syncTheme);
+  syncTheme(); window.__syncTheme=syncTheme;
+
+  var ticking=false;
+  window.addEventListener('scroll',function(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){root.style.setProperty('--scroll',window.scrollY);ticking=false});
+  },{passive:true});
+
+  var hash=location.hash.replace('#',''), saved=null;
+  try{saved=localStorage.getItem('melora-lang')}catch(e){}
+  var nav=(navigator.language||'en').slice(0,2);
+  setLang(titles[hash]?hash:(saved||(nav==='es'?'es':'en')),false);
+})();
+</script>
+</body>
+</html>
